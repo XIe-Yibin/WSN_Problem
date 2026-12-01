@@ -47,7 +47,7 @@ tqdm
 | 需补充 | 用途 | 代码中的引用 |
 | --- | --- | --- |
 | `WSN.xlsx` | 网络关联矩阵 `G`（节点 × 管段） | `WSN_Problem.ipynb`：`pd.read_excel("WSN.xlsx", header=0, index_col=0)` |
-| `demand_Generator.py` | 需求场景生成函数 `demand_Gen(T, N, num_N, N_T, num_T)`，返回形状 `(days, num_N, T)` 的需水量数组 | `WSN_Problem.ipynb`：`from demand_Generator import demand_Gen` |
+| `demand_Generator.py` | 需求场景生成函数，返回形状 `(days, num_N, T)` 的需水量数组 | `WSN_Problem.ipynb`：`from demand_Generator import demand_Gen` |
 | `instance/WSN.png` | 拓扑示意图，仅用于 notebook 中的 Markdown 显示 | `WSN_Problem.ipynb`：`<img src="./instance/WSN.png">` |
 | `results/` 目录 | 输出目录，`demand_Generator.py` 与各 solver 会写入 `.npz` / `.csv` / 图件 | `np.savez('results/...')`、`to_excel("./results/...")` |
 
