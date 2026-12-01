@@ -43,11 +43,31 @@ tqdm
 3. `WSN_BB_dual_Parameter.ipynb` —— 参数敏感性分析。
 4. `network_plot.ipynb` —— 绘制拓扑图与收敛曲线。
 
-## 已知缺失的依赖文件
+## 运行前需要自行补充的文件
 
-当前仓库内容来自 `WSN_Problem.zip`，其中**不包含**以下两个运行所需文件：
+本仓库只包含源码（notebook 与 `.py`），**不包含**运行所需的数据文件和生成脚本，需要使用者自行补齐后才能跑通：
 
-- `WSN.xlsx` —— 网络关联矩阵 `G`（`WSN_Problem.ipynb` 中通过 `pd.read_excel` 读取）
-- `demand_Generator.py` —— 需求场景生成函数 `demand_Gen`
+| 需补充 | 用途 | 代码中的引用 |
+| --- | --- | --- |
+| `WSN.xlsx` | 网络关联矩阵 `G`（节点 × 管段） | `WSN_Problem.ipynb`：`pd.read_excel("WSN.xlsx", header=0, index_col=0)` |
+| `demand_Generator.py` | 需求场景生成函数 `demand_Gen(T, N, num_N, N_T, num_T)`，返回形状 `(days, num_N, T)` 的需水量数组 | `WSN_Problem.ipynb`：`from demand_Generator import demand_Gen` |
+| `instance/WSN.png` | 拓扑示意图，仅用于 notebook 中的 Markdown 显示 | `WSN_Problem.ipynb`：`<img src="./instance/WSN.png">` |
+| `results/` 目录 | 输出目录，`demand_Generator.py` 与各 solver 会写入 `.npz` / `.csv` / 图件 | `np.savez('results/...')`、`to_excel("./results/...")` |
 
-在没有这两个文件的情况下，notebook 无法直接完整运行，需从原工程目录补齐。
+补充方式（把文件放到仓库根目录）：
+
+```text
+WSN_Problem/
+├── WSN.xlsx                 ← 自行补充
+├── demand_Generator.py      ← 自行补充
+├── instance/
+│   └── WSN.png              ← 自行补充
+├── results/                 ← 自行创建（空目录即可）
+└── ... 其余本仓库已含文件
+```
+
+说明：
+
+- `demand_Generator.py` 会用 `np.random.seed(1)` 生成 360 天的需求场景，并把 `mu`、`eta` 写入 `results/mu_eta_T{T}.xlsx`；缺失该文件时 `WSN_Problem.ipynb` 无法执行。
+- `results/` 已在 `.gitignore` 中忽略，因此不会入库，需本地自行创建。
+- 若表格文件名或路径不同，请相应修改 notebook 中的 `file_path`。
