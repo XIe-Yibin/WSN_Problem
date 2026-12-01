@@ -1,0 +1,14 @@
+﻿# Jupyter Notebook 检查点
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# 运行输出（本地结果，不入库）
+results/
+*.npz
+
+# 系统文件
+.DS_Store
+Thumbs.db
