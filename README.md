@@ -48,23 +48,3 @@ tqdm
 | --- | --- | --- |
 | `WSN.xlsx` | 网络关联矩阵 `G`（节点 × 管段） | `WSN_Problem.ipynb`：`pd.read_excel("WSN.xlsx", header=0, index_col=0)` |
 | `demand_Generator.py` | 需求场景生成函数，返回形状 `(days, num_N, T)` 的需水量数组 | `WSN_Problem.ipynb`：`from demand_Generator import demand_Gen` |
-| `instance/WSN.png` | 拓扑示意图，仅用于 notebook 中的 Markdown 显示 | `WSN_Problem.ipynb`：`<img src="./instance/WSN.png">` |
-| `results/` 目录 | 输出目录，`demand_Generator.py` 与各 solver 会写入 `.npz` / `.csv` / 图件 | `np.savez('results/...')`、`to_excel("./results/...")` |
-
-补充方式（把文件放到仓库根目录）：
-
-```text
-WSN_Problem/
-├── WSN.xlsx                 ← 自行补充
-├── demand_Generator.py      ← 自行补充
-├── instance/
-│   └── WSN.png              ← 自行补充
-├── results/                 ← 自行创建（空目录即可）
-└── ... 其余本仓库已含文件
-```
-
-说明：
-
-- `demand_Generator.py` 会用 `np.random.seed(1)` 生成 360 天的需求场景，并把 `mu`、`eta` 写入 `results/mu_eta_T{T}.xlsx`；缺失该文件时 `WSN_Problem.ipynb` 无法执行。
-- `results/` 已在 `.gitignore` 中忽略，因此不会入库，需本地自行创建。
-- 若表格文件名或路径不同，请相应修改 notebook 中的 `file_path`。
