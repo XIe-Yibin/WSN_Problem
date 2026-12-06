@@ -2,12 +2,6 @@
 
 Reproduction code for the water supply network (WSN) scheduling experiments.
 
-## Run
-
-```
-E:\anaconda3\envs\gurobi10_11\python.exe run.py
-```
-
 ## Files
 
 - `run.py`: entry point
